@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Crm.Maui.Models;
 using Crm.Maui.Percsistence;
+using Crm.Maui.Views;
 using System.Collections.ObjectModel;
 
 namespace Crm.Maui.ViewModels
@@ -43,6 +44,28 @@ namespace Crm.Maui.ViewModels
 
         }
 
+
+
+        [RelayCommand]
+
+        private async Task ShowNewCustomerFormAsync()
+        {
+            await Shell.Current.GoToAsync(nameof(CustomerEditPage),
+                parameters: new Dictionary<string, object> //Construir un objeto y lo enviara al ViewModel
+                {
+
+                    {"ParameterRefreshAction" , (Func<Customer,Task>) RefreshAddedAsync}, //envia una funcion
+                    {"Item", new Customer() }
+
+                });
+        }
+
+
+        public Task RefreshAddedAsync(Customer addeCustomer) //El parametro que recibe es le cliente y lo envia a customers
+        {
+            Customers.Add(addeCustomer);
+            return Task.CompletedTask;
+        }
 
     }
 }

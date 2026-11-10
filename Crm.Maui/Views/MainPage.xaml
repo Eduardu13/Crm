@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
              xmlns:viewmodels="clr-namespace:Crm.Maui.ViewModels"
              xmlns:models="clr-namespace:Crm.Maui.Models"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
@@ -9,10 +10,9 @@
              Title="CRM"
              x:Name ="Page"
              >
+    
     <ContentPage.BindingContext>
-        <viewmodels:MainViewModel>
-            
-        </viewmodels:MainViewModel>
+        <viewmodels:MainViewModel/> <!--Lo mismo que inicializarlo en el C# De MainPage-->
     </ContentPage.BindingContext>
 
     <ContentPage.Behaviors>
@@ -67,6 +67,7 @@
 
         <Button
             Text="+"
+            Command="{Binding Path=ShowNewCustomerFormCommand}"
             WidthRequest="56"
             HeightRequest="56"
             FontSize="24"
