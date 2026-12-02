@@ -6,7 +6,7 @@
              
              
              x:Class="Crm.Maui.Views.CustomerEditPage"
-             Title="CustomerEditPage">
+             Title="{Binding Path=CustomerEditTitle}">
 
     <ContentPage.BindingContext>
         <viewmodels:CustomerEditViewModel/>
@@ -27,7 +27,7 @@
                 
                 />
             <Entry
-                Text="{Binding Path=Cust.FirstName}"
+                Text="{Binding Path=Customer.FirstName}"
                 Placeholder="P. ej. John"
                 Margin="0,0,0,16"
                 BackgroundColor="WhiteSmoke"
@@ -38,7 +38,7 @@
                 
                 />
             <Entry 
-                Text="{Binding Path=Cust.LastName}"
+                Text="{Binding Path=Customer.LastName}"
                 Placeholder="P. ej, Doe"
                 BackgroundColor="WhiteSmoke"
                 />
@@ -49,13 +49,15 @@
                 />
            
              <Entry
-                 Text="{Binding Path=Cust.Email}"
+                 Text="{Binding Path=Customer.Email}"
                  Placeholder="P. ej, JohnDoe@gmail.com"
                 BackgroundColor="WhiteSmoke"
                 />
 
             <Button
                Text="Guardar"
+                Margin="0,0,0,16"
+                Padding="8"
                 Command="{Binding Path=SaveCommand}"
                 />
 

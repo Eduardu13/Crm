@@ -10,10 +10,10 @@
              Title="CRM"
              x:Name ="Page"
              >
-    
-    <ContentPage.BindingContext>
-        <viewmodels:MainViewModel/> <!--Lo mismo que inicializarlo en el C# De MainPage-->
-    </ContentPage.BindingContext>
+
+    <ContentPage.BindingContext><!--.-->
+        <viewmodels:MainViewModel/> <!--Lo mismo que inicializar en binding en el C# De MainPage-->
+    </ContentPage.BindingContext><!--.-->
 
     <ContentPage.Behaviors>
         <toolkit:EventToCommandBehavior
@@ -42,21 +42,45 @@
                         x:DataType="{x:Type models:Customer}"
                         >
 
-                        <Grid
-                            RowDefinitions="Auto,Auto"
-                            Padding="10"
-                            >
-                            <Label
-                                Grid.Row="0"
-                                Text="{Binding Path=FullName}"
-                                />
-                            <Label
-                                Grid.Row="1"
-                                Text="{Binding Path=Email}"
-                                />
-                        </Grid>
-                        
-                        
+                        <SwipeView>
+
+                            <SwipeView.RightItems>
+                                <SwipeItem
+                                    Text="Eliminar"
+                                    BackgroundColor="IndianRed"
+                                    
+                                    Command="{Binding Path=BindingContext.DeleteCustomerCommand, Source={RelativeSource Mode=FindAncestor, AncestorType={x:Type CollectionView}}}"
+                                    
+                                    CommandParameter="{Binding}"
+                                    
+                                    />
+                            </SwipeView.RightItems>
+
+                                <Grid
+                                    RowDefinitions="Auto,Auto"
+                                    Padding="10"
+                                    >
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Path=BindingContext.ShowDateFormCommand, Source={RelativeSource Mode=FindAncestor, AncestorType={x:Type CollectionView}}}"
+                                        CommandParameter="{Binding}"
+                                        />
+                                </Grid.GestureRecognizers>
+                                    
+                                <Label
+                                        Grid.Row="0"
+                                        Text="{Binding Path=FullName}"
+                                        />
+                                <Label
+                                        Grid.Row="1"
+                                        Text="{Binding Path=Email}"
+                                        />
+                                </Grid>
+
+                        </SwipeView>
+
+
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
                 

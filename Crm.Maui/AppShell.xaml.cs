@@ -10,6 +10,9 @@ namespace Crm.Maui
             // Registrar las rutas que estan en la jerarquia visual del Shell
 
             Routing.RegisterRoute(nameof(CustomerEditPage), typeof(CustomerEditPage)); //Paso importante
+
+            Routing.RegisterRoute(nameof(CustomerDatePage), typeof(CustomerDatePage)); //Paso importante
+
         }
     }
 }

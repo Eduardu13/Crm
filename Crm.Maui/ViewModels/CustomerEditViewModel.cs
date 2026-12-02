@@ -1,33 +1,50 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Crm.Maui.Models;
 using Crm.Maui.Percsistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace Crm.Maui.ViewModels
 {
 
     //Creamos una viewModel pero para la pagina CustomerEditPage
-    public partial class CustomerEditViewModel : ObservableObject, IQueryAttributable
+    public partial class CustomerEditViewModel : CustomerDateVIewModel
     {
         [ObservableProperty]
 
-        private Customer _cust;
+        private bool _isNewItem;
 
-        protected Func<Customer, Task> ParentRefreshAction { get; set; }
+        [ObservableProperty]
+        private string _customerEditTitle;
+
+        //[ObservableProperty]
+
+        //private Customer _cust;
+
+        //protected Func<Customer, Task> ParentRefreshAction { get; set; }
 
 
-        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        public override void ApplyQueryAttributes(IDictionary<string, object> query)
         {
             if(query != null)
             {
-                if (query.TryGetValue("Item", out var currentCustomer))
+                //if (query.TryGetValue("Item", out var currentCustomer))
+                //{
+                //    Cust = (Customer)currentCustomer;
+                //}
+                //if (query.TryGetValue("ParameterRefreshAction", out object? parameterRefreshAction))
+                //{
+                //    ParentRefreshAction = (Func<Customer, Task>) parameterRefreshAction;
+                //}
+
+                if (query.TryGetValue("IsNewItem", out object? isNew))
                 {
-                    Cust = (Customer)currentCustomer;
+
+                    IsNewItem = (bool)isNew;
+                    CustomerEditTitle = IsNewItem ? "Nuevo contacto " : "Editar Contacto";
+
                 }
-                if (query.TryGetValue("ParameterRefreshAction", out object? parameterRefreshAction))
-                {
-                    ParentRefreshAction = (Func<Customer, Task>) parameterRefreshAction;
-                }
+                base. ApplyQueryAttributes(query);  
+
                 query.Clear();
             }
         }
@@ -39,12 +56,20 @@ namespace Crm.Maui.ViewModels
         {
             //Guardar el nuevo cliente en la base de datos
             using CrmDbContext dbContext = new CrmDbContext();
-            await dbContext.Customers.AddAsync(Cust);
+            if (IsNewItem)
+            {
+                await dbContext.Customers.AddAsync(Customer);
+            }
+            else
+            { 
+                dbContext.Customers.Attach(Customer);
+                dbContext.Entry(Customer).State = EntityState.Modified;
+            }
             await dbContext.SaveChangesAsync();
 
-            //Agregar el nuevo cliente a la coleccion del  Customers de la pantalla padre
+            //Agregar/Actualizamos el nuevo cliente a la coleccion del  Customers de la pantalla padre
             // invocando a ParentRefreshAction
-            await ParentRefreshAction(Cust);
+            await ParentRefreshAction(Customer);
 
             await Shell.Current.GoToAsync(".."); /*regresar a la pantalla anterior*/
 
